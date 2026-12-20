@@ -75,7 +75,7 @@ python -m pytest
 
 91 tests; local runs took between 5 and 15 seconds. They use synthetic data only and never touch the network (the download script is tested against an in-memory fake server). Among other things they check the cost curve and both threshold searches against brute force, including tied scores; that calibration undoes a known log-odds shift; that the local explanation is exact for a linear model, also when the score rounds to 1.0; and that the time split never puts one timestamp into two parts.
 
-`.github/workflows/tests.yml` is set up to run the suite on push and pull request. It has not run yet (see "Not run yet").
+`.github/workflows/tests.yml` runs the suite on push and pull request, on Python 3.13. It passed on 20 December 2026.
 
 ## Results
 
@@ -176,7 +176,6 @@ The false alarm has the same `V14` and `V4` pattern as the real frauds. The miss
 
 - All 28 PCA components. Needs the 73 MB download (`python scripts/download_data.py`, no login) and then the same `fraud.cli` command. The code reads whatever `V` columns the file has. Numbers will change, and the selected model may change too.
 - The full-file path of the download script against the real server. Only `--pca-components 18` was run against OpenML. The default uses the same code with more columns.
-- The GitHub Actions workflow. It is written but has never executed, since nothing has been pushed.
 - Python 3.12 and other dependency versions. Only Python 3.13 on macOS with the pinned versions was run.
 - Repeats over seeds or over several time splits. One seed, one split.
 
