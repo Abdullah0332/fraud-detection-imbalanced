@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Raw data is downloaded by scripts/download_data.py, never committed.
+data/raw/
+
+# Output of synthetic smoke runs. Only reports/ from a real-data run is committed.
+reports-synthetic/
+
+.env
+.DS_Store
+.idea/
+.vscode/
